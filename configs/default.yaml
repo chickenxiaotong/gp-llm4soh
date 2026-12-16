@@ -1,0 +1,55 @@
+# Default configuration for the GP-LLM4SOH illustrative implementation.
+
+model:
+  lookback_length: 10
+  patch_len: 4
+  patch_stride: 2
+  d_model: 128
+  d_ff: 256
+  gcn_layers: 2
+  cross_attention_heads: 8
+  d_k_per_head: 32
+  backbone: opt-125m
+  backbone_hidden: 768
+  decoder_layers_used: 2
+  backbone_frozen: true
+
+graph:
+  corr_p_threshold: 0.05
+  eps_norm: 1.0e-8
+  self_loops: true
+
+loss:
+  lambda_reg: 0.15
+  smooth_l1_beta: 0.1
+  bound_low: 0.5
+  bound_high: 1.05
+  eps_true: 0.005
+  eps_pred: 0.001
+
+train:
+  batch_size: 64
+  max_epochs: 100
+  early_stopping_patience: 30
+  lr: 0.001
+  weight_decay: 1.0e-5
+  dropout: 0.1
+  optimizer: AdamW
+  scheduler: CosineAnnealingLR
+  seeds: [42, 43, 44]
+
+preprocess:
+  variance_threshold: 1.0e-5
+  clip_low_percentile: 0.1
+  clip_high_percentile: 99.9
+  savgol_polyorder: 1
+  savgol_window:
+    Stanford: 11
+    Stanford_2: 11
+    SDU: 15
+    Tongji: 31
+  normalization:
+    Stanford: zscore
+    Stanford_2: zscore
+    SDU: minmax
+    Tongji: minmax
