@@ -6,8 +6,7 @@ GP-LLM4SOH, together with a cell-wise five-fold split list.
 The materials describe the core computations and model workflow.
 Dataset-specific loading, pretrained backbone integration, and some
 adapter–backbone interfaces are represented by abstract operations.
-The repository is intended to accompany the methodological description
-in the paper rather than serve as a complete executable reproduction.
+
 
 ## Contents
 
